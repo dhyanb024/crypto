@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crypto Price Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Crypto Price Tracker</h1>
+        <input type="text" id="coinInput" placeholder="Enter cryptocurrency (e.g., bitcoin)">
+        <button onclick="fetchPrice()">Get Price</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function fetchPrice() {
+            const coin = document.getElementById('coinInput').value;
+            fetch(`/price/${coin}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.price_usd !== undefined) {
+                        document.getElementById('result').innerHTML = `<p>Price of ${data.coin}: $${data.price_usd}</p>`;
+                    } else {
+                        document.getElementById('result').innerHTML = `<p>Error: ${data.error}</p>`;
+                    }
+                })
+                .catch(error => {
+                    document.getElementById('result').innerHTML = `<p>Error: ${error}</p>`;
+                });
+        }
+    </script>
+</body>
+</html>
